@@ -304,12 +304,10 @@ export class CredentialFile extends Serializable {
         record: RegistrationRecord,
         client_identity?: string
     ) {
-        if (
-            !(
-                Serializable.check_string(credential_identifier) &&
-                (client_identity ? Serializable.check_string(client_identity) : true)
-            )
-        ) {
+        if (!(
+            Serializable.check_string(credential_identifier) &&
+            (client_identity ? Serializable.check_string(client_identity) : true)
+        )) {
             throw new Error('expected string inputs')
         }
         super()
