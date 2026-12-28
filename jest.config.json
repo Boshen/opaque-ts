@@ -1,9 +1,0 @@
-{
-    "moduleFileExtensions": [
-        "js"
-    ],
-    "testEnvironment": "node",
-    "transform": {},
-    "collectCoverage": false,
-    "verbose": true
-}

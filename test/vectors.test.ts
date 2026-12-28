@@ -30,7 +30,7 @@ import {
 import type { SuiteID } from '@cloudflare/voprf-ts'
 import { OPRFClient, Oprf } from '@cloudflare/voprf-ts'
 
-import { jest } from '@jest/globals'
+import { vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { unzipSync } from 'node:zlib'
 
@@ -105,22 +105,22 @@ interface Outputs {
 }
 
 function createMocks(vector: Vector, cfg: Config, isFake: boolean) {
-    jest.clearAllMocks()
+    vi.clearAllMocks()
 
     // Setup: Values used to create a fake record.
     if (!isFake) {
-        jest.spyOn(crypto, 'getRandomValues')
+        vi.spyOn(crypto, 'getRandomValues')
             .mockReturnValueOnce(notNullHex(vector.intermediates.client_public_key))
             .mockReturnValueOnce(notNullHex(vector.intermediates.masking_key))
     } else {
-        jest.spyOn(AKE3DH.prototype, 'generateDHKeyPair').mockImplementationOnce(() =>
+        vi.spyOn(AKE3DH.prototype, 'generateDHKeyPair').mockImplementationOnce(() =>
             Promise.resolve({
                 private_key: notNullHex(vector.inputs.client_private_key),
                 public_key: notNullHex(vector.inputs.client_public_key)
             })
         )
 
-        jest.spyOn(crypto, 'getRandomValues').mockReturnValueOnce(
+        vi.spyOn(crypto, 'getRandomValues').mockReturnValueOnce(
             notNullHex(vector.inputs.masking_key)
         )
     }
@@ -129,7 +129,7 @@ function createMocks(vector: Vector, cfg: Config, isFake: boolean) {
     if (!isFake) {
         // Creates a mock for OPRFClient.randomBlinder method to
         // inject the blind value given by the test vector.
-        jest.spyOn(OPRFClient.prototype, 'randomBlinder').mockImplementationOnce(() => {
+        vi.spyOn(OPRFClient.prototype, 'randomBlinder').mockImplementationOnce(() => {
             const blind = notNullHex(vector.inputs.blind_registration)
             const group = Oprf.getGroup(cfg.oprf.id as SuiteID)
             return Promise.resolve(group.desScalar(blind))
@@ -137,7 +137,7 @@ function createMocks(vector: Vector, cfg: Config, isFake: boolean) {
     }
 
     // Login
-    jest.spyOn(OPRFClient.prototype, 'randomBlinder').mockImplementationOnce(() => {
+    vi.spyOn(OPRFClient.prototype, 'randomBlinder').mockImplementationOnce(() => {
         const blind = notNullHex(vector.inputs.blind_login)
         const group = Oprf.getGroup(cfg.oprf.id as SuiteID)
         return Promise.resolve(group.desScalar(blind))
@@ -145,12 +145,12 @@ function createMocks(vector: Vector, cfg: Config, isFake: boolean) {
 
     // Registration
     if (!isFake) {
-        jest.spyOn(crypto, 'getRandomValues').mockReturnValueOnce(
+        vi.spyOn(crypto, 'getRandomValues').mockReturnValueOnce(
             notNullHex(vector.inputs.envelope_nonce)
         )
     }
 
-    jest.spyOn(crypto, 'getRandomValues')
+    vi.spyOn(crypto, 'getRandomValues')
         .mockReturnValueOnce(notNullHex(vector.inputs.client_nonce))
         .mockReturnValueOnce(notNullHex(vector.inputs.client_keyshare_seed))
         .mockReturnValueOnce(notNullHex(vector.inputs.masking_nonce))
@@ -455,7 +455,7 @@ function read_test_vectors(): Array<Vector> {
     }
 }
 
-describe.each(read_test_vectors())('test-vector-$#', (vector: Vector) => {
+describe.each(read_test_vectors())('test-vector-%#', (vector: Vector) => {
     const opaqueID = vector.config.OPRF
     const res = OpaqueConfig.fromString(opaqueID)
     const describe_or_skip = isOk(res) ? describe : describe.skip
