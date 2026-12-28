@@ -3,6 +3,7 @@
         "target": "ES2022",
         "module": "ES2022",
         "lib": [
+            "ES2022",
             "dom"
         ],
         "composite": true,
@@ -15,7 +16,7 @@
         "noUnusedParameters": true,
         "noImplicitReturns": true,
         "noFallthroughCasesInSwitch": true,
-        "moduleResolution": "node",
+        "moduleResolution": "bundler",
         "esModuleInterop": true,
         "verbatimModuleSyntax": true,
         "rootDir": ".",
