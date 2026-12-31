@@ -3,6 +3,19 @@ import fs from 'node:fs'
 import { defineConfig } from 'vite-plus'
 
 export default defineConfig({
+    // The npm scripts call these tasks. The tests cover the published JavaScript, so they need a build.
+    run: {
+        tasks: {
+            // `--force` writes every file, otherwise the cache only keeps the files that changed.
+            // `vp pack` does not run on Node.js 20, which CI covers.
+            'build:lib': 'tsc -b --force',
+            'test:lib': {
+                command: ['tsc -b test', 'vp test run'],
+                dependsOn: ['build:lib'],
+                cache: false
+            }
+        }
+    },
     // `npm run filesbundle`: one file per entry, with all dependencies included.
     pack: Object.entries({ full: 'index', client: 'opaque_client', server: 'opaque_server' }).map(
         ([name, input]) => ({

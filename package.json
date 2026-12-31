@@ -37,11 +37,11 @@
         "vite-plus": "1.12.0"
     },
     "scripts": {
-        "prepack": "tsc -b",
-        "prepare": "tsc -b",
-        "build": "tsc -b",
+        "prepack": "vp run build:lib",
+        "prepare": "vp run build:lib",
+        "build": "vp run build:lib",
         "clean": "tsc -b --clean . test",
-        "test": "tsc -b test && vp test run",
+        "test": "vp run test:lib",
         "check": "vp check",
         "check:fix": "vp check --fix",
         "lint": "vp lint",
