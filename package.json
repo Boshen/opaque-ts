@@ -32,6 +32,8 @@
         "@rollup/plugin-commonjs": "26.0.1",
         "@rollup/plugin-node-resolve": "15.2.3",
         "@types/node": "20.19.43",
+        "eslint": "9.9.1",
+        "eslint-plugin-jest": "28.8.1",
         "eslint-plugin-security": "3.0.1",
         "oxfmt": "0.84.0",
         "oxlint": "1.99.0",
