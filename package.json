@@ -29,13 +29,10 @@
     },
     "devDependencies": {
         "@cloudflare/oxlint-config": "0.4.0",
-        "@rollup/plugin-commonjs": "26.0.1",
-        "@rollup/plugin-node-resolve": "15.2.3",
         "@types/node": "20.19.43",
         "eslint": "9.9.1",
         "eslint-plugin-jest": "28.8.1",
         "eslint-plugin-security": "3.0.1",
-        "rollup": "4.59.0",
         "typescript": "5.5.3",
         "vite-plus": "1.12.0"
     },
@@ -49,7 +46,7 @@
         "check:fix": "vp check --fix",
         "lint": "vp lint",
         "format": "vp fmt",
-        "filesbundle": "rollup -c"
+        "filesbundle": "vp pack"
     },
     "dependencies": {
         "@cloudflare/voprf-ts": "0.21.2",

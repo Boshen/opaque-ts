@@ -1,7 +1,23 @@
 import cloudflare from '@cloudflare/oxlint-config/vite-plus'
+import fs from 'node:fs'
 import { defineConfig } from 'vite-plus'
 
 export default defineConfig({
+    // `npm run filesbundle`: one file per entry, with all dependencies included.
+    pack: Object.entries({ full: 'index', client: 'opaque_client', server: 'opaque_server' }).map(
+        ([name, input]) => ({
+            entry: { [name]: `lib/src/${input}.js` },
+            platform: 'browser',
+            fixedExtension: true,
+            target: false,
+            dts: false,
+            deps: { alwaysBundle: /./, onlyBundle: false },
+            banner: () => {
+                const license = fs.readFileSync('LICENSE.txt', 'utf8')
+                return `/*\n\n    Cloudflare OPAQUE ${process.env.npm_package_version} ${name}\n\n${license}\n*/\n`
+            }
+        })
+    ),
     test: {
         // `npm test` compiles the project first, so the tests cover the published JavaScript.
         dir: './lib/test',
@@ -27,13 +43,7 @@ export default defineConfig({
             { name: 'jest-js', specifier: 'eslint-plugin-jest' }
         ],
         settings: { jest: { version: 29, globalPackage: 'vitest' } },
-        ignorePatterns: [
-            ...cloudflare.ignorePatterns,
-            'coverage/**',
-            'dist/**',
-            'lib/**',
-            'rollup.config.js'
-        ],
+        ignorePatterns: [...cloudflare.ignorePatterns, 'coverage/**', 'dist/**', 'lib/**'],
         // Types are checked by `tsc -b`, with the TypeScript version of this project.
         options: {
             typeAware: true,
