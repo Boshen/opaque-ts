@@ -44,14 +44,8 @@ export default defineConfig({
         ],
         settings: { jest: { version: 29, globalPackage: 'vitest' } },
         ignorePatterns: [...cloudflare.ignorePatterns, 'coverage/**', 'dist/**', 'lib/**'],
-        // Types are checked by `tsc -b`, with the TypeScript version of this project.
-        options: {
-            typeAware: true,
-            typeCheck: false,
-            // Some comments in `src` disable ESLint rules that are not enabled here. Removing them
-            // would change the published files.
-            reportUnusedDisableDirectives: 'off'
-        },
+        // Some comments in `src` disable ESLint rules that are not enabled here.
+        options: { reportUnusedDisableDirectives: 'off' },
         rules: {
             'vite-plus/prefer-vite-plus-imports': 'error',
 

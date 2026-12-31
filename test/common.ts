@@ -49,7 +49,7 @@ export function fromHexString(x: string): string {
     return Buffer.from(x, 'hex').toString()
 }
 
-export function fromHex(x: string): Uint8Array {
+export function fromHex(x: string) {
     return Uint8Array.from(Buffer.from(x, 'hex'))
 }
 
@@ -61,7 +61,7 @@ export function notNullHexString(x: unknown): string {
     return typeof x === 'string' ? fromHexString(x) : ''
 }
 
-export function notNullHex(x: unknown): Uint8Array {
+export function notNullHex(x: unknown) {
     return typeof x === 'string' ? fromHex(x) : new Uint8Array(0)
 }
 
