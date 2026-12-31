@@ -1,0 +1,171 @@
+import cloudflare from '@cloudflare/oxlint-config/vite-plus'
+import { defineConfig } from 'vite-plus'
+
+export default defineConfig({
+    test: {
+        // `npm test` compiles the project first, so the tests cover the published JavaScript.
+        dir: './lib/test',
+        globals: true,
+        reporters: ['verbose']
+    },
+    fmt: {
+        semi: false,
+        trailingComma: 'none',
+        singleQuote: true,
+        printWidth: 100,
+        tabWidth: 4,
+        // Only the JavaScript and TypeScript sources are formatted.
+        ignorePatterns: ['**/*.{json,md,toml,yaml,yml}', 'coverage/**', 'dist/**', 'lib/**']
+    },
+    lint: {
+        extends: [cloudflare],
+        env: cloudflare.env,
+        jsPlugins: [
+            { name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' },
+            'eslint-plugin-security',
+            // The built-in Jest and Vitest rules skip test helpers that are not named `*.test.ts`.
+            { name: 'jest-js', specifier: 'eslint-plugin-jest' }
+        ],
+        settings: { jest: { version: 29, globalPackage: 'vitest' } },
+        ignorePatterns: [
+            ...cloudflare.ignorePatterns,
+            'coverage/**',
+            'dist/**',
+            'lib/**',
+            'rollup.config.js'
+        ],
+        // Types are checked by `tsc -b`, with the TypeScript version of this project.
+        options: {
+            typeAware: true,
+            typeCheck: false,
+            // Some comments in `src` disable ESLint rules that are not enabled here. Removing them
+            // would change the published files.
+            reportUnusedDisableDirectives: 'off'
+        },
+        rules: {
+            'vite-plus/prefer-vite-plus-imports': 'error',
+
+            // Style only.
+            'typescript/array-type': 'off',
+            'unicorn/no-typeof-undefined': 'off',
+            'unicorn/numeric-separators-style': 'off',
+
+            // `Serializable` checks its inputs with `instanceof Uint8Array`.
+            '@nkzw/no-instanceof': 'off',
+
+            // Parsers set the `start` and `end` offsets before every field, including the first one.
+            'eslint/no-useless-assignment': 'off',
+
+            // Suite and OPRF IDs are plain strings in the public `Config` type, so narrowing needs an assertion.
+            'typescript/no-unsafe-type-assertion': 'off',
+
+            // Rules this project already enforced that are not in the preset.
+            'eslint/no-constant-condition': ['error', { checkLoops: 'all' }],
+            'eslint/no-unused-vars': [
+                'error',
+                {
+                    args: 'all',
+                    argsIgnorePattern: '^_',
+                    caughtErrors: 'all',
+                    varsIgnorePattern: '^_'
+                }
+            ],
+            'eslint/no-useless-constructor': 'error',
+            'jest-js/expect-expect': 'error',
+            'jest-js/no-alias-methods': 'error',
+            'jest-js/no-commented-out-tests': 'error',
+            'jest-js/no-conditional-expect': 'error',
+            'jest-js/no-deprecated-functions': 'error',
+            'jest-js/no-disabled-tests': 'warn',
+            'jest-js/no-done-callback': 'error',
+            'jest-js/no-export': 'error',
+            'jest-js/no-focused-tests': 'error',
+            'jest-js/no-identical-title': 'error',
+            'jest-js/no-interpolation-in-snapshots': 'error',
+            'jest-js/no-jasmine-globals': 'error',
+            'jest-js/no-mocks-import': 'error',
+            'jest-js/no-standalone-expect': 'error',
+            'jest-js/no-test-prefixes': 'error',
+            'jest-js/valid-describe-callback': 'error',
+            'jest-js/valid-expect': 'error',
+            'jest-js/valid-expect-in-promise': 'error',
+            'jest-js/valid-title': 'error',
+            'security/detect-bidi-characters': 'warn',
+            'security/detect-buffer-noassert': 'warn',
+            'security/detect-child-process': 'warn',
+            'security/detect-disable-mustache-escape': 'warn',
+            'security/detect-eval-with-expression': 'warn',
+            'security/detect-new-buffer': 'warn',
+            'security/detect-no-csrf-before-method-override': 'warn',
+            'security/detect-non-literal-fs-filename': 'warn',
+            'security/detect-non-literal-regexp': 'warn',
+            'security/detect-non-literal-require': 'warn',
+            'security/detect-object-injection': 'warn',
+            'security/detect-possible-timing-attacks': 'warn',
+            'security/detect-pseudoRandomBytes': 'warn',
+            'security/detect-unsafe-regex': 'warn',
+            'typescript/await-thenable': 'error',
+            'typescript/ban-ts-comment': ['error', { minimumDescriptionLength: 10 }],
+            'typescript/consistent-type-exports': 'error',
+            'typescript/no-base-to-string': 'error',
+            'typescript/no-confusing-void-expression': 'error',
+            'typescript/no-dynamic-delete': 'error',
+            'typescript/no-extraneous-class': 'error',
+            'typescript/no-implied-eval': 'error',
+            'typescript/no-invalid-void-type': 'error',
+            'typescript/no-meaningless-void-operator': 'error',
+            'typescript/no-mixed-enums': 'error',
+            'typescript/no-namespace': 'warn',
+            'typescript/no-redundant-type-constituents': 'error',
+            'typescript/no-restricted-types': [
+                'error',
+                { types: { '{}': 'Use `object`, `unknown` or `NonNullable` instead.' } }
+            ],
+            'typescript/no-this-alias': 'error',
+            'typescript/no-unnecessary-boolean-literal-compare': 'error',
+            'typescript/no-unnecessary-condition': 'error',
+            'typescript/no-unnecessary-template-expression': 'error',
+            'typescript/no-unnecessary-type-arguments': 'error',
+            'typescript/no-unsafe-enum-comparison': 'error',
+            'typescript/prefer-includes': 'error',
+            'typescript/prefer-literal-enum-member': 'error',
+            'typescript/prefer-promise-reject-errors': 'error',
+            'typescript/prefer-reduce-type-parameter': 'error',
+            'typescript/prefer-return-this-type': 'error',
+            'typescript/require-await': 'error',
+            'typescript/restrict-plus-operands': [
+                'error',
+                {
+                    allowAny: false,
+                    allowBoolean: false,
+                    allowNullish: false,
+                    allowNumberAndString: false,
+                    allowRegExp: false
+                }
+            ],
+            'typescript/unified-signatures': 'error'
+        },
+        overrides: [
+            {
+                // The preset turns this off for TypeScript, but this project already enforced it there.
+                files: ['**/*.ts'],
+                rules: { 'eslint/no-class-assign': 'error' }
+            },
+            {
+                // The preset relaxes these in tests, but this project already enforced them there.
+                files: ['test/**'],
+                rules: {
+                    // `beforeAll` fills in these inputs, so they start as `{} as unknown as inputTest`.
+                    'quality/no-chained-type-assertions': 'off',
+                    'typescript/no-explicit-any': 'error',
+                    'typescript/no-non-null-assertion': 'error',
+                    'typescript/no-unsafe-argument': 'error',
+                    'typescript/no-unsafe-assignment': 'error',
+                    'typescript/no-unsafe-member-access': 'error',
+                    'typescript/only-throw-error': 'error',
+                    'typescript/unbound-method': 'error'
+                }
+            }
+        ]
+    }
+})

@@ -30,7 +30,7 @@ import {
 import type { SuiteID } from '@cloudflare/voprf-ts'
 import { OPRFClient, Oprf } from '@cloudflare/voprf-ts'
 
-import { vi } from 'vitest'
+import { vi } from 'vite-plus/test'
 import { readFileSync } from 'node:fs'
 import { unzipSync } from 'node:zlib'
 

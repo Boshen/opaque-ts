@@ -24,12 +24,10 @@ jobs:
           cache: 'npm'
       - name: Install NPM dependencies
         run: npm ci
-      # The shared Oxlint config needs Node.js 22.18 or later.
-      - name: Linter
+      # Vite+ and the shared Oxlint config support Node.js 22.18 or later.
+      - name: Format and lint
         if: matrix.node != 20
-        run: npm run lint
-      - name: Format
-        run: npm run format:check
+        run: npm run check
       - name: Building
         run: npm run build
       - name: Testing

@@ -8,7 +8,7 @@
         "resolveJsonModule": true,
         "types": [
             "node",
-            "vitest/globals"
+            "vite-plus/test/globals"
         ]
     },
     "references": [

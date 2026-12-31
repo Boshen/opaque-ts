@@ -35,26 +35,27 @@
         "eslint": "9.9.1",
         "eslint-plugin-jest": "28.8.1",
         "eslint-plugin-security": "3.0.1",
-        "oxfmt": "0.84.0",
-        "oxlint": "1.99.0",
         "rollup": "4.59.0",
-        "tsrs": "7.1.0",
         "typescript": "5.5.3",
-        "vitest": "4.1.11"
+        "vite-plus": "1.12.0"
     },
     "scripts": {
         "prepack": "tsc -b",
         "prepare": "tsc -b",
         "build": "tsc -b",
         "clean": "tsc -b --clean . test",
-        "test": "tsc -b test && vitest run",
-        "lint": "oxlint",
-        "format": "oxfmt",
-        "format:check": "oxfmt --check",
+        "test": "tsc -b test && vp test run",
+        "check": "vp check",
+        "check:fix": "vp check --fix",
+        "lint": "vp lint",
+        "format": "vp fmt",
         "filesbundle": "rollup -c"
     },
     "dependencies": {
         "@cloudflare/voprf-ts": "0.21.2",
         "@noble/hashes": "1.4.0"
+    },
+    "overrides": {
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000"
     }
 }

@@ -21,6 +21,7 @@ IETF Draft: [OPAQUE v07](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-o
 ```sh
 npm ci
 npm test
+npm run check # format and lint, needs Node.js 22.18 or later
 ```
 
 ## Dependencies
